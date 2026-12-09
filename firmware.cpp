@@ -17,7 +17,6 @@ const char* ssid = "SRIR";
 const char* password = "ANISH123!";
 const char* ntfyUrl = "https://ntfy.sh";
 
-// --- Supabase BaaS Settings ---
 const char* supabaseUrl = "https://iklghydwprmzeqlfjcyx.supabase.co/rest/v1/readings";
 const char* supabaseKey = "sb_publishable_yJguqcjUHwjODlLhFM6LCw_zGUp86b3";
 const char* deviceKey = "Akandhi123#"; 
@@ -209,10 +208,8 @@ void loop() {
       Serial.print(humidity);
       Serial.println(" %");
 
-      // 1. Log every reading to Supabase for live website graphs
       logToSupabase(co2, temperature, humidity);
 
-      // 2. Check threshold and send alert
       if (co2 >= CO2_THRESHOLD) {
         if (!firstAlert || (millis() - lastAlert >= COOLDOWN)) {
           if (sendNtfyAlert(co2, temperature, humidity)) {
