@@ -1,6 +1,4 @@
 
-//const char* supabaseUrl = "https://iklghydwprmzeqlfjcyx.supabase.co/rest/v1/readings";
-//const char* supabaseKey = "sb_publishable_yJguqcjUHwjODlLhFM6LCw_zGUp86b3";
 
 #include <Wire.h>
 #include <WiFi.h>
